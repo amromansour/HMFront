@@ -17,9 +17,9 @@ export class App {
   _httpclint = inject(HttpClient);
 
   ngOnInit(): void {
-    this._httpclint.get('/api/Roles/GetAllRoles').subscribe(data => {
-      console.log(data);
-    });
+    // this._httpclint.get('/api/Roles/GetAllRoles').subscribe(data => {
+    //   console.log(data);
+    // });
   }
 
 }

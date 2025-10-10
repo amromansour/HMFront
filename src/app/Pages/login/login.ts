@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { Auth } from '../../Services/Auth/auth';
 import { ApiResponse } from '../../Models/Api-response.model';
 import { LoginResponse } from '../../Models/Login-response.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -22,7 +23,7 @@ export class Login {
     username: '',
     password: ''
   }
-
+  router = inject(Router);
   login() {
     this.loading = true;
     this.errorMessage = '';
@@ -40,7 +41,7 @@ export class Login {
 
             alert(`Welcome, ${userName}!`);
             // أو تقدر تستخدم:
-            // this.router.navigate(['/dashboard']);
+            this.router.navigate(['/']);
           } else {
             this.errorMessage = response.message || 'Login failed';
           }
