@@ -1,0 +1,46 @@
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>New User</h2>
+        <a routerLink="/Users" class="btn btn-primary me-2"> <i class="fa fa-user"></i> Back to User List</a>
+    </div>
+
+    <form (ngSubmit)="EditUser()">
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <div class="mb-3">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="fullName" required [(ngModel)]="Userobj.fullName"
+                name="fullName">
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" required [(ngModel)]="Userobj.email" name="email">
+        </div>
+        <div class="mb-3">
+            <label for="userName" class="form-label">Username</label>
+            <input type="text" disabled="disabled" class="form-control" id="userName" required
+                [(ngModel)]="Userobj.userName" name="userName" autocomplete="off">
+            <input type="hidden" [(ngModel)]="Userobj.userName" name="userName">
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <div class="password-container">
+                <input [type]="showPassword ? 'text' : 'password'" class="form-control" id="password"
+                    [(ngModel)]="Userobj.password" name="password" autocomplete="off">
+                <i id="togglePassword" class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+                    (click)="togglePassword()"></i>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="roles" class="form-label">Roles</label>
+            <select class="form-control" id="roles" [(ngModel)]="Userobj.roles" name="roles">
+                <option *ngFor="let role of UserRoles" [value]="role">{{ role }}</option>
+            </select>
+        </div>
+        <button class="w-100 btn btn-lg btn-primary" type="submit" [disabled]="loading">
+            {{ loading ? 'Saving in...' : 'Save' }}
+        </button>
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </form>
+
+</div>

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { ApiResponse } from '../../Models/Api-response.model';
 import { LoginResponse } from '../../Models/Login-response.model';
 import { JwtHelperService } from '@auth0/angular-jwt';
+import { VmNewUser } from '../../Models/Vm-NewUser.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -13,6 +14,7 @@ export class Auth {
   private AuthUrl = this.MainUrl + '/Auth';
   private UserUrl = this.MainUrl + '/users';
   private LoginUrl = this.AuthUrl + '/Login';
+  private RolesUrl = this.MainUrl + '/Roles';
   private RefreshTokenUrl = this.AuthUrl + '/ValidateRefreshToken';
   constructor(private http: HttpClient) {
 
@@ -66,9 +68,15 @@ export class Auth {
     });
   }
 
-  // Register method 
-  register(data: any): Observable<any> {
-    return this.http.post(`${this.UserUrl}/UserRegister`, data);
+
+  // Get All Roles
+  getAllRoles(): Observable<ApiResponse<string[]>> {
+    return this.http.get<ApiResponse<string[]>>(`${this.RolesUrl}/GetAllRoles`);
+  }
+
+  // Register method
+  register(data: VmNewUser): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.UserUrl}/UserRegister`, data);
   }
 
 

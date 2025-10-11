@@ -19,25 +19,31 @@ export const routes: Routes = [
     {
         path: 'Register',
         loadComponent() {
-            return import('./Pages/registration/registration').then(c => c.Registration);
+            return import('./Pages/UsersModule/registration/registration').then(c => c.Registration);
         }
     },
     {
         path: 'MyProfile',
         loadComponent() {
-            return import('./Pages/my-profile/my-profile').then(c => c.MyProfile);
-        }, canActivate: [authGuard, roleGuard], data: { roles: ['Admin', 'User'] }
+            return import('./Pages/UsersModule/my-profile/my-profile').then(c => c.MyProfile);
+        }, canActivate: [authGuard]
     },
     {
         path: 'Users',
         loadComponent() {
-            return import('./Pages/users/users').then(c => c.Users);
+            return import('./Pages/UsersModule/users/users').then(c => c.Users);
         }, canActivate: [authGuard, roleGuard], data: { roles: ['Admin'] }
     },
     {
-        path: 'NewAdmin',
+        path: 'NewUser',
         loadComponent() {
-            return import('./Pages/new-admin/new-admin').then(c => c.NewAdmin);
+            return import('./Pages/UsersModule/new-user/new-user').then(c => c.NewUser);
+        }, canActivate: [authGuard, roleGuard], data: { roles: ['Admin'] }
+    },
+    {
+        path: 'editUser/:id',
+        loadComponent() {
+            return import('./Pages/UsersModule/edit-user/edit-user').then(c => c.EditUser);
         }, canActivate: [authGuard, roleGuard], data: { roles: ['Admin'] }
     },
     {
