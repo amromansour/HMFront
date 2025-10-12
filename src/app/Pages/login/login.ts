@@ -32,9 +32,12 @@ export class Login {
       .subscribe({
         next: (response: ApiResponse<LoginResponse>) => {
           this.loading = false;
-
+          console.log(response);
+          console.log(response.data);
           if (response._ResponseCode === 200 && response.data?.accessToken) {
             const { accessToken, refreshToken, userName } = response.data;
+            console.log(accessToken);
+            console.log(refreshToken);
 
             this.authService.saveToken(accessToken);
             this.authService.saveRefreshToken(refreshToken);

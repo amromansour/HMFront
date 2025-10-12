@@ -23,12 +23,14 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (error.status === 401) {
         // Try to refresh the token
         const refreshToken = authService.refreshToken();
+        console.log('Attempting to refresh token...');
         if (refreshToken) {
           return refreshToken.pipe(
             switchMap((res) => {
               if (res._ResponseCode === 200 && res.data?.accessToken) {
                 authService.saveToken(res.data.accessToken);
                 authService.saveRefreshToken(res.data.refreshToken);
+                console.log('Token refreshed:', res.data.accessToken);
                 const newRequest = req.clone({
                   setHeaders: {
                     Authorization: `Bearer ${res.data.accessToken}`,

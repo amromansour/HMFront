@@ -36,12 +36,19 @@ export class Auth {
     if (!token) return null;
     const decodedToken = this.jwtHelper.decodeToken(token);
     var name = decodedToken['name'] || decodedToken['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] || null;
+
     return name;
   }
 
+  getUserIdFromToken(token: string): string | null {
+    if (!token) return null;
+    const decodedToken = this.jwtHelper.decodeToken(token);
+    var userId = decodedToken['nameid'] || decodedToken['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] || null;
+    console.log(userId);
+    return userId;
+  }
   isAuthenticated(): boolean {
     const token = this.getToken();
-
     return token != null && !this.jwtHelper.isTokenExpired(token);
   }
 

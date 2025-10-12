@@ -24,8 +24,6 @@
                 <td>{{ user.roles.join(', ') }}</td>
                 <td>
                     <a [routerLink]="['/editUser', user.id]" class="btn btn-primary btn-sm me-2">Edit</a>
-                    <button class="btn btn-danger btn-sm me-2">Delete</button>
-                    <button class="btn btn-warning btn-sm">Toggle User Role </button>
                 </td>
             </tr>
         </tbody>

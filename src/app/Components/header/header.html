@@ -8,12 +8,13 @@
             </a>
 
             <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
-                <li><a href="/" class="nav-link px-2 text-secondary">Home</a></li>
-                <li><a href="MyProfile" class="nav-link px-2 text-white">My Profile</a></li>
+                <li><a [routerLink]="['/']" class="nav-link px-2 text-secondary">Home</a></li>
+                <li><a [routerLink]="['/MyProfile']" class="nav-link px-2 text-white">My Profile</a></li>
                 <!-- if User role is admin -->
-                <li *ngIf="auth.isAdmin()"><a href="/Users" class="nav-link px-2 text-white">Users</a></li>
+                <li *ngIf="auth.isAdmin()"><a [routerLink]="['/Users']" class="nav-link px-2 text-white">Users</a></li>
                 <!-- if User role is  NOT admin -->
-                <li *ngIf="auth.isUser()"><a href="UserPage" class="nav-link px-2 text-white">UserPage</a></li>
+                <li *ngIf="auth.isUser()"><a [routerLink]="['/UserPage']" class="nav-link px-2 text-white">UserPage</a>
+                </li>
             </ul>
 
 

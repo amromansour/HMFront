@@ -4,6 +4,7 @@ export interface UsersResponse {
     email: string;
     fullName: string;
     roles: string[];
-    ProfileImageUrl: string;
+    profileImageUrl: string;
     password?: string;
+    role?: string;
 }

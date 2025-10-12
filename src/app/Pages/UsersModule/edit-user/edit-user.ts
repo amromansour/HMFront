@@ -19,12 +19,13 @@ export class EditUser {
   loading: boolean = false;
   router = inject(Router);
   Userobj: UsersResponse = {} as UsersResponse;
+
+
   UserRoles: string[] = [];
 
 
   showPassword: boolean = false;
   password: string = '';
-
   togglePassword() {
     this.showPassword = !this.showPassword;
   }
@@ -54,7 +55,7 @@ export class EditUser {
         if (response._ResponseCode === 200) {
           alert(`${this.Userobj.fullName} , Has Been Edited Successfully!`);
           // أو تقدر تستخدم:
-          this.router.navigate(['/Users']);
+          // this.router.navigate(['/Users']);
         } else {
           this.errorMessage = response.message || 'Server error : Creation failed ';
         }
@@ -69,6 +70,65 @@ export class EditUser {
         }
       }
     });
+  }
+
+  editUserRole() {
+    if (!this.Userobj.id || !this.Userobj.role) {
+      this.errorMessage = 'User ID or role is missing.';
+      return;
+    }
+    this.usersService.EditUserRole({ UserId: this.Userobj.id as string, Role: this.Userobj.role as string }).subscribe({
+      next: (response: ApiResponse<any>) => {
+        this.loading = false;
+
+        if (response._ResponseCode === 200) {
+          alert(`${this.Userobj.fullName} , Has Been Edited Successfully!`);
+          // أو تقدر تستخدم:
+          //this.router.navigate(['/Users']);
+        } else {
+          this.errorMessage = response.message || 'Server error : Creation failed ';
+        }
+      },
+      error: (err) => {
+        this.loading = false;
+        console.error('Creation error:', err.error);
+        if (err.status === 0) {
+          this.errorMessage = 'Cannot connect to server. Please try again later.';
+        } else {
+          this.errorMessage = err.error?.message || 'Client error : Creation failed';
+        }
+      }
+    });
+
+  }
+  editUserPassword() {
+    if (!this.Userobj.id || !this.Userobj.password) {
+      this.errorMessage = 'User ID or password is missing.';
+      return;
+    }
+    this.usersService.EditUserPassword({ UserId: this.Userobj.id as string, Password: this.Userobj.password }).subscribe({
+      next: (response: ApiResponse<any>) => {
+        this.loading = false;
+
+        if (response._ResponseCode === 200) {
+          alert(`${this.Userobj.fullName} , Password Has Been Edited Successfully!`);
+          // أو تقدر تستخدم:
+          //this.router.navigate(['/Users']);
+        } else {
+          this.errorMessage = response.message || 'Server error : Creation failed ';
+        }
+      },
+      error: (err) => {
+        this.loading = false;
+        console.error('password modification error:', err.error);
+        if (err.status === 0) {
+          this.errorMessage = 'Cannot connect to server. Please try again later.';
+        } else {
+          this.errorMessage = err.error?.message || 'Client error : password modification failed';
+        }
+      }
+    });
+
   }
 
 }
