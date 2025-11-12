@@ -1,0 +1,32 @@
+button:disabled {
+  background-color: #ccc;
+}
+
+.error {
+  color: red;
+  text-align: center;
+  margin-top: 10px;
+}
+.success {
+  color: green;
+  text-align: center;
+  margin-top: 10px;
+}
+.password-container {
+  position: relative;
+  /*width: 300px;  Adjust as needed */
+}
+
+#passwordInput {
+  width: 100%;
+  padding: 10px;
+  padding-right: 40px; /* Make space for the icon */
+}
+
+#togglePassword {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}

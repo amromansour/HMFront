@@ -1,0 +1,32 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>User List</h2>
+        <a routerLink="/NewUser" class="btn btn-primary me-2"> <i class="fa fa-user"></i> Add User</a>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Username</th>
+                <th>Roles</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let user of Users">
+                <td>{{ user.id }}</td>
+                <td>{{ user.fullName }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.userName }}</td>
+                <td>{{ user.roles.join(', ') }}</td>
+                <td>
+                    <a [routerLink]="['/editUser', user.id]" class="btn btn-primary btn-sm me-2">Edit</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
